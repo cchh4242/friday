@@ -164,7 +164,11 @@ impl DashboardState {
     }
 
     pub(crate) fn current_build() -> Result<CurrentBuild, friday_updater::UpdaterError> {
-        CurrentBuild::new(env!("CARGO_PKG_VERSION"), 0, "")
+        CurrentBuild::new(
+            env!("CARGO_PKG_VERSION"),
+            env!("FRIDAY_BUILD_NUMBER").parse().unwrap_or(0),
+            "",
+        )
     }
 }
 
